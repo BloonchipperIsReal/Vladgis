@@ -5,25 +5,21 @@ project:
   name: "VladGis"
   city: "Vladivostok"
 
-# Overpass API
 # overpass_url: "https://overpass.kumi.systems/api/interpreter"
 # overpass_url: = "https://overpass.openstreetmap.fr/api/interpreter"
 overpass_url : "https://overpass.private.coffee/api/interpreter"
 
-# Географические границы Владивостока
 bbox:
   south: 43.05
   west: 131.80
   north: 43.25
   east: 132.05
 
-# Настройки загрузки
 download:
   timeout: 120
   retries: 1
   pause_between_layers: 40
 
-# Папки проекта
 paths:
   raw: "raw"
   processed: "data/processed"
