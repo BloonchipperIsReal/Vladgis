@@ -7,7 +7,6 @@ import requests
 import yaml
 
 
-# Настройка логирования
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(message)s"
@@ -18,10 +17,8 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 RAW_DIR = BASE_DIR / "raw"
 CONFIG_PATH = BASE_DIR / "config" / "settings.yaml"
 
-# Владивосток: юг, запад, север, восток
 BBOX = (43.05, 131.80, 43.25, 132.05)
 
-# Четыре участка
 PAUSE_BETWEEN_REQUESTS = 20
 MAX_RETRIES = 2
 
@@ -138,7 +135,6 @@ def request_overpass(url, query, part_number):
 def load_layer(url, layer_name, selector):
     output_path = RAW_DIR / f"{layer_name}.json"
 
-    # Не перезаписываем уже существующий корректный файл
     if output_path.exists():
         try:
             with open(output_path, "r", encoding="utf-8") as file:
@@ -226,7 +222,6 @@ def main():
             logger.warning("Загрузка остановлена")
             break
 
-        # Дополнительная пауза между слоями
         time.sleep(PAUSE_BETWEEN_REQUESTS)
 
     logger.info("========== ЗАВЕРШЕНИЕ ==========")
