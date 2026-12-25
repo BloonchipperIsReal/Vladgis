@@ -23,7 +23,6 @@ UNIQUE_INDEX = "idx_osm_features_layer_type_id"
 
 
 def ensure_unique_index():
-    """Оставляет одну запись на OSM-объект и включает защиту от дублей."""
     with get_connection() as conn:
         with conn.cursor() as cur:
             cur.execute(
@@ -46,7 +45,6 @@ def ensure_unique_index():
 
 
 def build_tags(properties):
-    """Собирает OSM-теги из GeoJSON properties в один словарь."""
     raw_tags = properties.get("tags")
 
     if isinstance(raw_tags, dict):
@@ -60,7 +58,6 @@ def build_tags(properties):
     else:
         tags = {}
 
-    # Pyrosm переносит часть стандартных OSM-тегов в отдельные столбцы.
     metadata_fields = {
         "id", "osm_type", "timestamp", "version", "changeset",
         "uid", "user", "tags",
