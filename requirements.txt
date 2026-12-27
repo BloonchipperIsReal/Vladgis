@@ -1,10 +1,7 @@
-requests
-PyYAML
-pandas
-geopandas
-shapely
-sqlalchemy
-geoalchemy2
-psycopg2-binary
-folium
-pyrosm
+psycopg2-binary>=2.9,<3
+PyYAML>=6,<7
+Shapely>=2,<3
+pyrosm>=0.6
+geopandas>=0.14
+folium>=0.16
+pyogrio>=0.7
